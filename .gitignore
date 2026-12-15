@@ -1,3 +1,22 @@
+# --- Secrets: the compliance-relevant section -------------------------------
+# A committed secret is a reportable event, not a cleanup task. Once it is in
+# git history it must be treated as disclosed and rotated, even after removal.
+# This list is defense-in-depth only; the real control is never writing a
+# secret to disk inside a repo in the first place.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.publishsettings
+azureauth.json
+auth0-config.json
+*.secrets.json
+secrets/
+
+# --- Local working files ---------------------------------------------------
 __pycache__/
 .claude/settings.local.json
 .tmp/

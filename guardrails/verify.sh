@@ -13,11 +13,15 @@ fail=0
 denied_by_policy() { grep -q 'RequestDisallowedByPolicy'; }
 
 echo "1. Resource group in $denied_region"
-if az group create -n guardrail-probe-region -l "$denied_region" -o none 2>&1 | denied_by_policy; then
+probe_rg="guardrail-probe-region-$$-$RANDOM"
+out=$(az group create -n "$probe_rg" -l "$denied_region" -o none 2>&1)
+if [ $? -eq 0 ]; then
+  echo "   FAIL: not denied by policy"; fail=1
+  az group delete -n "$probe_rg" --yes --no-wait 2>/dev/null  # created by this run under a unique name
+elif denied_by_policy <<<"$out"; then
   echo "   PASS: denied by policy"
 else
-  echo "   FAIL: not denied by policy"; fail=1
-  az group delete -n guardrail-probe-region --yes --no-wait 2>/dev/null
+  echo "   FAIL or inconclusive: create failed without RequestDisallowedByPolicy"; echo "$out" | head -20; fail=1
 fi
 
 echo "2. Oversized VM (preflight only) in $rg"

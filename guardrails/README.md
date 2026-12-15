@@ -1,7 +1,6 @@
 # Subscription guardrails (Act 1.1)
 
-Deployed once per subscription, before any workload. Why each piece exists: `PLAN.md`, Act 1.1 and
-the R10 answer.
+Deployed once per subscription, before any workload.
 
 | Piece | Kind | What it does |
 |---|---|---|

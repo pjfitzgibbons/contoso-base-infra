@@ -50,7 +50,7 @@ resource alertTest 'Microsoft.Consumption/budgets@2023-11-01' = {
     timeGrain: 'Monthly'
     timePeriod: { startDate: startDate }
     notifications: {
-      actual1: { enabled: true, operator: 'GreaterThan', threshold: 1, thresholdType: 'Actual', contactEmails: contactEmails }
+      actual1: { enabled: true, operator: 'GreaterThanOrEqualTo', threshold: 1, thresholdType: 'Actual', contactEmails: contactEmails }
     }
   }
 }

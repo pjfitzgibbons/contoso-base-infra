@@ -19,8 +19,8 @@ fail on the first day.
 az login
 az deployment sub create -l westus2 -f guardrails/main.bicep \
   -p contactEmails='["you@example.com"]'
-az group create -n rg-guardrail-probe -l westus3
-guardrails/verify.sh rg-guardrail-probe
+az group create -n rg-guardrail-probe-westus3 -l westus3
+guardrails/verify.sh rg-guardrail-probe-westus3
 ```
 
 The deployment command keeps `-l westus2`: that is only where Azure stores the deployment record, and

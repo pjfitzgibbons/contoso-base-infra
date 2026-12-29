@@ -13,7 +13,7 @@ param testBudget int = 1
 
 @description('Regions where resources and resource groups may be created.')
 param allowedLocations array = [
-  'westus2'
+  'westus3'
 ]
 
 @description('VM sizes that may be deployed. Defaults to the three burstable sizes the free account covers.')
